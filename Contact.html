@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contact - Mesay Birhanu</title>
+  <link rel="stylesheet" href="style.css"/>
+</head>
+<body>
+  <nav>
+    <a href="home.html">Home</a>
+    <a href="about.html">About</a>
+    <a href="Educational background.html">Education</a>
+    <a href="skills.html">Skills</a>
+    <a href="project.html">Projects</a>
+    <a href="contact.html">Contact</a>
+  </nav>
+
+  <header>
+    <h1>Mesay Birhanu</h1>
+    <p>Contact Me</p>
+  </header>
+
+  <section id="contact" class="contact-section">
+    <h2>Get In Touch</h2>
+
+    <div class="contact-info">
+      <p>If you'd like to reach out, feel free to contact me using the form below or directly via email or social links.</p>
+      <p><strong>Email:</strong> <a href="mailto:mesaybirhanu@gmail.com">mesaybirhanu@gmail.com</a></p>
+      <p><strong>Phone:</strong> +251 919456747</p>
+      <p><strong>Location:</strong> Wolaita Sodo, Ethiopia</p>
+    </div>
+
+    <form id="contactForm">
+      <label for="name">Your Name:</label>
+      <input type="text" id="name" name="name" placeholder="Enter your full name" required>
+
+      <label for="email">Your Email:</label>
+      <input type="email" id="email" name="email" placeholder="Enter your email address" required>
+
+      <label for="message">Your Message:</label>
+      <textarea id="message" name="message" rows="5" placeholder="Write your message here..." required></textarea>
+
+      <button type="submit">Send Message</button>
+    </form>
+
+    <p id="successMsg" style="color:blue; display: none; margin-top: 10px;">
+   ✅Message sent successfully!
+    </p>
+  </section>
+
+  internal JS
+  <script>
+    document.getElementById("contactForm").addEventListener("submit", function(event) {
+      event.preventDefault();
+
+      const name = document.getElementById("name").value.trim();
+      const email = document.getElementById("email").value.trim();
+      const message = document.getElementById("message").value.trim();
+      const successMsg = document.getElementById("successMsg");
+
+      if (name === "" || email === "" || message === "") {
+        alert(" Please fill in all fields before submitting.");
+        return;
+      }
+
+      // Simple email format validation
+      const emailPattern = /^[^ ]+@[^ ]+\.[a-z]{2,3}$/;
+      if (!email.match(emailPattern)) {
+        alert(" Please enter a valid email address.");
+        return;
+      }
+
+      // Show success message
+      successMsg.style.display = "block";
+      this.reset(); // Clear form fields
+    });
+  </script>
+</body>
+</html>

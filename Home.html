@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mesay Birhanu | website</title>
+  <link rel="stylesheet" href="style.css"/>
+  <style>
+    /* Optional styling for the toggle button */
+    .toggle-btn {
+      background-color: #0078ff;
+      color: white;
+      border: none;
+      padding: 8px 12px;
+      border-radius: 6px;
+      cursor: pointer;
+      margin-top: 10px;
+    }
+    .toggle-btn:hover {
+      background-color: #005fcc;
+    }
+  </style>
+</head>
+<body>
+  <nav>
+    <a href="home.html">Home</a>
+    <a href="about.html">About</a>
+    <a href="Educational background.html">Education</a>
+    <a href="skills.html">Skills</a>
+    <a href="project.html">Projects</a>
+    <a href="contact.html">Contact</a>
+  </nav>
+
+  <header>
+    <div class="hero-text">
+      <h1>Welcome to Mesay's website</h1>
+      <h2>Hi, I’m Mesay Birhanu</h2>
+      <h2>Computer Science Student at Wolaita Sodo University</h2>
+      <div class="hero-buttons">
+        <a href="about.html" class="btn">Explore</a>
+        <a href="contact.html" class="btn">Contact Me</a>
+      </div>
+    </div>
+    <img src="photos/m1.jpg" alt="Mesay Birhanu" class="hero-img">
+  </header>
+
+  <main>
+    <section class="intro">
+      <p>
+        I’m passionate about technology, coding, and problem-solving.  
+        I enjoy building creative software projects and learning new programming skills.  
+        Welcome to my personal portfolio website — explore my education, skills, and projects below.
+      </p>
+      <button class="toggle-btn" id="toggleBtn">Show Text</button>
+    </section>
+  </main>
+  <script>
+    const paragraph = document.querySelector(".intro p");
+    const button = document.getElementById("toggleBtn");
+
+    // Hide the paragraph initially
+    paragraph.style.display = "none";
+
+    // Add click event to show/hide the paragraph
+    button.addEventListener("click", function() {
+      if (paragraph.style.display === "none") {
+        paragraph.style.display = "block";
+        button.textContent = "Hide Text";
+      } else {
+        paragraph.style.display = "none";
+        button.textContent = "Show Text";
+      }
+    });
+  </script>
+</body>
+</html>

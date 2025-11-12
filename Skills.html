@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Skills - Mesay Birhanu</title>
+  <link rel="stylesheet" href="style.css"/>
+  <style>
+    /* Optional: Small styling for button */
+    .toggle-btn {
+      margin-top: 8px;
+      background-color: #0078ff;
+      color: white;
+      border: none;
+      padding: 6px 10px;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+    .toggle-btn:hover {
+      background-color: #005fcc;
+    }
+  </style>
+</head>
+<body>
+  <nav>
+    <a href="home.html">Home</a>
+    <a href="about.html">About</a>
+    <a href="Educational background.html">Education</a>
+    <a href="skills.html">Skills</a>
+    <a href="project.html">Projects</a>
+    <a href="contact.html">Contact</a>
+  </nav>
+
+  <header>
+    <h1>Mesay Birhanu</h1>
+    <p>Skills and Interests</p>
+  </header>
+
+  <section id="skills" class="skills-section">
+    <h2>My Skills</h2>
+
+    <p class="skills-intro">
+      I am a beginner in the world of coding and digital creativity. 
+      As a passionate and active learner, I am always exploring new technologies and creative tools. 
+      My goal is to grow my technical and creative abilities through consistent learning and practice.
+    </p>
+
+    <div class="skill-item">
+      <h3>Programming & Web Development</h3>
+      <p>
+        I am currently learning the basics of computer programming, including languages like 
+        <strong>HTML</strong>, <strong>CSS</strong>, and <strong>Java</strong>. 
+        I enjoy solving simple coding problems and creating small web pages as I continue to improve.
+      </p>
+      <button class="toggle-btn">Show Details</button>
+    </div>
+
+    <div class="skill-item">
+      <h3>Graphics Design</h3>
+      <p>
+        I have a growing interest in <strong>graphic design</strong> and love creating simple posters, 
+        logos, and digital designs using tools like Canva and Photoshop. I’m eager to develop 
+        more advanced design skills in the future.
+      </p>
+      <button class="toggle-btn">Show Details</button>
+    </div>
+
+    <div class="skill-item">
+      <h3>Video Editing</h3>
+      <p>
+        I enjoy editing videos and learning how to make creative short clips. 
+        I use beginner-friendly software like <strong>CapCut</strong> and <strong>Filmora</strong> 
+        to practice storytelling and content creation.
+      </p>
+      <button class="toggle-btn">Show Details</button>
+    </div>
+
+    <div class="skill-item">
+      <h3>Soft Skills</h3>
+      <p>
+        I am an <strong>active learner</strong>, <strong>team player</strong>, and 
+        <strong>motivated student</strong> who is always ready to adapt and grow with technology. 
+        I enjoy collaborating, sharing ideas, and continuously improving my knowledge.
+      </p>
+      <button class="toggle-btn">Show Details</button>
+    </div>
+  </section>
+
+  internal JS
+  <script>
+    // Hide all <p> at first
+    document.querySelectorAll(".skill-item p").forEach(p => {
+      p.style.display = "none";
+    });
+
+    // Add click event to each button
+    document.querySelectorAll(".toggle-btn").forEach(button => {
+      button.addEventListener("click", function() {
+        const paragraph = this.previousElementSibling; // the <p> above the button
+        if (paragraph.style.display === "none") {
+          paragraph.style.display = "block";
+          this.textContent = "Hide Details";
+        } else {
+          paragraph.style.display = "none";
+          this.textContent = "Show Details";
+        }
+      });
+    });
+  </script>
+</body>
+</html>
